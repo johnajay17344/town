@@ -2,9 +2,9 @@
 <html lang="en">
 
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>TownLane</title>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>The Question Nobody Asks</title>
 
     <link
         href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500&display=swap"
@@ -12,11 +12,11 @@
 
     <style>
         :root {
-            --bg: #0e0e10;
-            --text: #e6e6e6;
+            --bg: #0f0f10;
+            --text: #e7e7e7;
             --muted: #9a9a9a;
             --gold: #c6a85a;
-            --border: #2a2a2a;
+            --border: #262626;
         }
 
         * {
@@ -28,98 +28,87 @@
             background: var(--bg);
             color: var(--text);
             font-family: 'Inter', sans-serif;
-            line-height: 1.75;
+            -webkit-font-smoothing: antialiased;
         }
 
-        .container {
-            max-width: 760px;
+        .wrapper {
+            max-width: 720px;
             margin: 0 auto;
-            padding: 40px 24px 100px;
-        }
-
-        h1,
-        h2,
-        h3 {
-            font-family: 'Playfair Display', serif;
-            font-weight: 600;
-            line-height: 1.3;
-            margin: 60px 0 20px;
+            padding: 32px 22px 100px;
         }
 
         h1 {
-            font-size: 42px;
-            margin-top: 0
+            font-family: 'Playfair Display', serif;
+            font-size: 38px;
+            line-height: 1.2;
+            margin-bottom: 12px;
+        }
+
+        .subtitle {
+            font-size: 20px;
+            color: #cfcfcf;
+            margin-bottom: 40px;
         }
 
         h2 {
-            font-size: 30px
+            font-family: 'Playfair Display', serif;
+            font-size: 28px;
+            margin-top: 60px;
+            margin-bottom: 18px;
         }
 
         h3 {
+            font-family: 'Playfair Display', serif;
             font-size: 22px;
-            color: var(--gold);
-            letter-spacing: 1px
+            margin-top: 50px;
         }
 
         p {
             font-size: 18px;
+            line-height: 1.85;
             color: #d6d6d6;
             margin: 18px 0;
         }
 
-        .hero {
-            width: 100%;
+        ul {
+            padding-left: 20px;
         }
 
-        .hero-overlay {
-            inset: 0;
-            background: linear-gradient(to bottom, rgba(0, 0, 0, .4), rgba(14, 14, 16, .95));
-        }
-        .hero img {
-            width: 100%;
-            height: 520px;
-            object-fit: cover;
+        li {
+            margin: 8px 0;
         }
 
-        .subtitle {
-            font-size: 22px;
-            color: #cfcfcf;
-            margin-top: 10px;
+        .image-block {
+            margin: 50px 0;
+        }
+
+        .image-block img {
+            width: 100%;
+            height: auto;
+            display: block;
+            border-radius: 4px;
         }
 
         .toc {
-            margin: 60px 0;
-            padding: 30px;
             border: 1px solid var(--border);
-            background: #111;
+            background: #121212;
+            padding: 26px;
+            margin: 40px 0 60px;
         }
 
         .toc h3 {
             margin-top: 0;
-        }
-
-        .toc ul {
-            list-style: none;
-            padding: 0;
-            margin: 0;
-        }
-
-        .toc li {
-            padding: 8px 0;
-            border-bottom: 1px solid #1e1e1e;
-        }
-
-        .toc li:last-child {
-            border-bottom: none
+            letter-spacing: 1px;
+            color: var(--gold);
         }
 
         .quote {
             border-left: 3px solid var(--gold);
-            padding-left: 20px;
-            margin: 40px 0;
+            padding-left: 18px;
+            margin: 35px 0;
             font-style: italic;
-            font-size: 22px;
-            color: #fff;
+            font-size: 21px;
+            color: #ffffff;
         }
 
         .divider {
@@ -127,74 +116,37 @@
             margin: 70px 0;
         }
 
-        .image-block {
-            margin: 60px 0;
-        }
-
-        .image-block img {
-            width: 100%;
-            border-radius: 4px;
-        }
-
         .signature {
-            margin-top: 100px;
-            padding-top: 40px;
             border-top: 1px solid var(--border);
+            margin-top: 80px;
+            padding-top: 40px;
         }
 
-        .signature h4 {
-            margin: 0;
+        .signature strong {
             font-family: 'Playfair Display', serif;
             font-size: 20px;
         }
 
-        .signature p {
-            margin: 6px 0;
-            color: var(--muted);
-        }
-
         .footer {
-            margin-top: 60px;
             text-align: center;
             color: var(--muted);
             font-size: 14px;
+            margin-top: 40px;
         }
 
-        .action-bar {
-            display: flex;
-            gap: 12px;
-            margin-top: -26px;
-            padding: 0 24px;
-        }
+        /* MOBILE OPTIMIZATION 390px */
 
-        .action-btn {
-            width: 44px;
-            height: 44px;
-            border-radius: 50%;
-            border: 1px solid var(--border);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            transition: .2s;
-        }
-
-        .action-btn:hover {
-            border-color: var(--gold);
-            color: var(--gold);
-        }
-
-        @media(max-width:768px) {
+        @media (max-width:430px) {
             h1 {
-                font-size: 34px
+                font-size: 30px
             }
 
             h2 {
-                font-size: 26px
+                font-size: 24px
             }
 
-            .hero {
-                height: 380px
+            p {
+                font-size: 17px
             }
         }
     </style>
@@ -202,79 +154,118 @@
 
 <body>
 
-    <div class="hero">
-        <div class="hero-overlay">
-            <img src="./images/Ship_Image.jpg" alt="Ship">
+    <div class="wrapper">
+
+        <h1>The Question Nobody Asks</h1>
+        <div class="subtitle">Your exit structure determines what you keep after selling your business</div>
+
+        <div class="image-block">
+            <img src="./images/Ship_Image.jpg" alt="Ship being built">
         </div>
-    </div>
-
-    <!-- <div class="action-bar">
-        <div class="action-btn">♡</div>
-        <div class="action-btn">💬</div>
-        <div class="action-btn">↻</div>
-    </div> -->
-
-    <div class="container">
-
-        <h1>Your exit structure determines what you keep after selling your business</h1>
 
         <div class="toc">
             <h3>IN THIS ISSUE</h3>
             <ul>
                 <li>The Timber That Built the Ships</li>
-                <li>Six Months After Closing</li>
+                <li>Six Months After the Wire</li>
                 <li>How Rachel Found Another Way</li>
-                <li>The Five Structures</li>
-                <li>Choosing Your Structure</li>
+                <li>Five Doors, One Choice</li>
+                <li>Which One Lets You Sleep at Night?</li>
                 <li>The Mistake Sanjeev Made</li>
+                <li>The Call That Came Too Late</li>
                 <li>What Sanjeev Does Next</li>
             </ul>
         </div>
 
         <h2>The Timber That Built the Ships</h2>
 
-        <p>My maternal great-grandfather, Robert Gray, worked as a timber foreman in Virginia in the 1860s and 1870s...
-        </p>
+        <p>My maternal great-grandfather, Robert Gray, worked as a timber foreman in Virginia in the 1860s and 1870s.
+            His job was simple: select the right trees, harvest them properly, season the wood, then send the logs up
+            the James River to Philadelphia shipyards.</p>
 
-        <div class="quote">
-            you can't build the ship the day you need to sail.
-        </div>
+        <p>The timber he chose became the merchant ships that carried goods across the Atlantic. Ships that built
+            fortunes for families whose names still appear on Philadelphia bank buildings.</p>
 
-        <p>Exit restructuring works the same way...</p>
+        <div class="quote">you can't build the ship the day you need to sail.</div>
+
+        <p>The preparation happens months before. You select the timber when the tree is still standing. You season it
+            for a year. You plan the construction. You coordinate the craftsmen—the hull builders, the riggers, the sail
+            makers.</p>
+
+        <p>By the time you're ready to launch, the quality of the vessel has already been determined by decisions made
+            eighteen months earlier.</p>
+
+        <p>Exit restructuring works the same way.</p>
+
+        <p>The structure conversations need to happen 18-24 months before you sign the deal. Not the day the buyer makes
+            an offer.</p>
+
+        <p>By then, it's too late.</p>
 
         <div class="image-block">
-            <img src="./images/image_2.png">
+            <img src="./images/image_2.png" alt="Timber workers planning">
         </div>
 
         <h2>Six Months After Closing</h2>
-        <p>Sanjeev sits in his CPA's office reviewing the wire confirmations...</p>
 
-        <div class="quote">
-            "Could have been worse."
-        </div>
+        <p>Sanjeev sits in his CPA's office reviewing the wire confirmations.</p>
+
+        <p>$85 million received. $29.7 million sent to the IRS and California Franchise Tax Board. $55.3 million
+            remaining.</p>
+
+        <div class="quote">"Could have been worse," his CPA says.</div>
+
+        <p>He'd paid $29.7 million in taxes he didn't need to pay.</p>
+
+        <p>Not because the taxes weren't legal. Because no one told him there was another way.</p>
+
+        <p>Like launching a ship without seasoning the timber. It might float. But it won't last.</p>
 
         <h2>The Pattern Nobody Sees</h2>
-        <p>Most M&A attorneys structure deals to close fast...</p>
 
-        <h2>How Rachel Found Another Way</h2>
-        <p>Rachel built an organic beverage company over twelve years...</p>
+        <p>Most M&A attorneys structure deals to close fast, not to minimize your lifetime tax bill.</p>
 
-        <div class="divider"></div>
+        <p>Most CPAs calculate the taxes you owe, not the taxes you could avoid.</p>
+
+        <p>Most wealth advisors manage the money after you've already paid the taxes.</p>
+
+        <p>No one is thinking about exit restructuring 18-24 months before closing.</p>
+
+        <h2>The Five Structures</h2>
+
+        <p>There are five ways to structure a business exit. Most founders only know about one.</p>
+
+        <div class="image-block">
+            <img src="./images/image_3.png" alt="Entity documents timeline">
+        </div>
 
         <h2>Choosing Your Structure</h2>
-        <p>"Which one lets me sleep at night?"</p>
+
+        <div class="quote">"Which one lets me sleep at night?"</div>
+
+        <p>The right structure isn't the one that saves the most taxes on paper.</p>
+
+        <p>It's the one that matches your liquidity needs, your investment timeline, your risk tolerance, and your
+            ability to execute within IRS deadlines.</p>
 
         <h2>The Mistake Sanjeev Made</h2>
-        <p>Sanjeev didn't make a mistake at closing...</p>
+
+        <p>Sanjeev didn't make a mistake at closing.</p>
+
+        <p>He made a mistake eighteen months earlier when he didn't ask his attorney: "What are my structure options?"
+        </p>
 
         <h2>What Sanjeev Does Next</h2>
-        <p>He's looking for someone who thinks like an architect...</p>
+
+        <p>He's looking for someone who thinks like an architect.</p>
+
+        <p>Someone who designs the blueprint before the deal is built.</p>
 
         <div class="signature">
-            <h4>Daniel Evans</h4>
+            <p><strong>Daniel Evans</strong></p>
             <p>Your Family CFO | Wealth Architect</p>
-            <p>646-327-3130</p>
-            <p>danielevans@gmail.com</p>
+            <p>646‑327‑3130</p>
+            <p>[Email]</p>
         </div>
 
         <div class="footer">
@@ -282,7 +273,6 @@
         </div>
 
     </div>
-
 </body>
 
 </html>
